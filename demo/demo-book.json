@@ -1,0 +1,902 @@
+{
+ "format": 1,
+ "generator": "chess-pdf-pgn 0.3.2",
+ "source": "demo-book.pdf",
+ "pages": [
+  {
+   "page": 1,
+   "width": 2008,
+   "height": 2317
+  },
+  {
+   "page": 2,
+   "width": 2008,
+   "height": 2317
+  },
+  {
+   "page": 3,
+   "width": 2008,
+   "height": 2317
+  }
+ ],
+ "blocks": [
+  {
+   "kind": "running_head",
+   "page": 1,
+   "box": [
+    177,
+    175,
+    685,
+    211
+   ],
+   "confidence": 0.977,
+   "text": "Two Games and an Opening",
+   "runs": [
+    {
+     "text": "Two Games and an Opening",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "page": 1,
+   "box": [
+    396,
+    330,
+    734,
+    392
+   ],
+   "confidence": 1.0,
+   "text": "Chapter 1\nDevelopment",
+   "runs": [
+    {
+     "text": "Chapter 1\n",
+     "bold": false
+    },
+    {
+     "text": "Development",
+     "bold": true
+    }
+   ],
+   "level": 1
+  },
+  {
+   "kind": "paragraph",
+   "page": 1,
+   "box": [
+    179,
+    563,
+    955,
+    603
+   ],
+   "confidence": 0.63,
+   "text": "Both games in this booklet end before move twenty. In each of them one side brings out the pieces, and the other side hopes that there will be time for it later.",
+   "runs": [
+    {
+     "text": "Both games in this booklet end before move twenty. In each of them one side brings out the pieces, and the other side hopes that there will be time for it later.",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "page": 1,
+   "box": [
+    475,
+    901,
+    655,
+    935
+   ],
+   "confidence": 0.918,
+   "text": "Game 1\nP.Morphy – Allies\nParis 1858",
+   "runs": [
+    {
+     "text": "Game 1\nP.Morphy – Allies\nParis 1858",
+     "bold": true
+    }
+   ],
+   "level": 2
+  },
+  {
+   "kind": "paragraph",
+   "page": 1,
+   "box": [
+    182,
+    1114,
+    819,
+    1160
+   ],
+   "confidence": 0.593,
+   "text": "1.e4 e5 2.♘f3 d6 3.d4 ♗g4?!",
+   "runs": [
+    {
+     "text": "1.e4 e5 2.♘f3 d6 3.d4 ♗g4?!",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 1,
+   "box": [
+    177,
+    1200,
+    955,
+    1240
+   ],
+   "confidence": 0.74,
+   "text": "The pin looks active, but it costs a bishop or a pawn. Black can simply keep the centre with 3...exd4 4.♘xd4 ♘f6 5.♘c3.",
+   "runs": [
+    {
+     "text": "The pin looks active, but it costs a bishop or a pawn. Black can simply keep the centre with 3...exd4 4.♘xd4 ♘f6 5.♘c3.",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 1,
+   "box": [
+    178,
+    1445,
+    450,
+    1483
+   ],
+   "confidence": 0.945,
+   "text": "4.dxe5 ♗xf3",
+   "runs": [
+    {
+     "text": "4.dxe5 ♗xf3",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 1,
+   "box": [
+    179,
+    1526,
+    954,
+    1566
+   ],
+   "confidence": 0.658,
+   "text": "Forced: after 4...dxe5 5.♕xd8+ ♔xd8 6.♘xe5 White is a healthy pawn up.",
+   "runs": [
+    {
+     "text": "Forced: after 4...dxe5 5.♕xd8+ ♔xd8 6.♘xe5 White is a healthy pawn up.",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 1,
+   "box": [
+    180,
+    1664,
+    733,
+    1703
+   ],
+   "confidence": 0.948,
+   "text": "5.♕xf3 dxe5 6.♗c4 ♘f6?",
+   "runs": [
+    {
+     "text": "5.♕xf3 dxe5 6.♗c4 ♘f6?",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 1,
+   "box": [
+    177,
+    1751,
+    955,
+    1790
+   ],
+   "confidence": 0.593,
+   "text": "This stops the mate on f7 and overlooks the second threat. 6...♕e7 was necessary.",
+   "runs": [
+    {
+     "text": "This stops the mate on f7 and overlooks the second threat. 6...♕e7 was necessary.",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 1,
+   "box": [
+    180,
+    1939,
+    584,
+    1978
+   ],
+   "confidence": 1.0,
+   "text": "7.♕b3 ♕e7 8.♘c3",
+   "runs": [
+    {
+     "text": "7.♕b3 ♕e7 8.♘c3",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "kind": "running_head",
+   "page": 1,
+   "box": [
+    1810,
+    176,
+    1828,
+    203
+   ],
+   "confidence": 1.0,
+   "text": "5",
+   "runs": [
+    {
+     "text": "5",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 1,
+   "box": [
+    1051,
+    301,
+    1830,
+    340
+   ],
+   "confidence": 0.648,
+   "text": "White prefers a lead in development to the pawn. 8.♕xb7 ♕b4+ 9.♕xb4 ♗xb4+ also gives a winning endgame, but a slow one.",
+   "runs": [
+    {
+     "text": "White prefers a lead in development to the pawn. 8.♕xb7 ♕b4+ 9.♕xb4 ♗xb4+ also gives a winning endgame, but a slow one.",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 1,
+   "box": [
+    1053,
+    549,
+    1644,
+    591
+   ],
+   "confidence": 0.835,
+   "text": "8...c6 9.♗g5 b5? 10.♘xb5!",
+   "runs": [
+    {
+     "text": "8...c6 9.♗g5 b5? 10.♘xb5!",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 1,
+   "box": [
+    1051,
+    632,
+    1830,
+    672
+   ],
+   "confidence": 0.876,
+   "text": "The king is still in the centre, so every open file counts.",
+   "runs": [
+    {
+     "text": "The king is still in the centre, so every open file counts.",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 1,
+   "box": [
+    1056,
+    767,
+    1827,
+    806
+   ],
+   "confidence": 0.854,
+   "text": "10...cxb5 11.♗xb5+ ♘bd7 12.0-0-0",
+   "runs": [
+    {
+     "text": "10...cxb5 11.♗xb5+ ♘bd7 12.0-0-0",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "kind": "diagram",
+   "page": 1,
+   "box": [
+    1146,
+    916,
+    1729,
+    1499
+   ],
+   "confidence": 0.852,
+   "fen": "r3kb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R w - - 0 1",
+   "to_move": null,
+   "warnings": []
+  },
+  {
+   "kind": "paragraph",
+   "page": 1,
+   "box": [
+    1051,
+    1566,
+    1831,
+    1606
+   ],
+   "confidence": 1.0,
+   "text": "All the white pieces are playing. Black has two that have not moved at all.",
+   "runs": [
+    {
+     "text": "All the white pieces are playing. Black has two that have not moved at all.",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 1,
+   "box": [
+    1056,
+    1703,
+    1827,
+    1740
+   ],
+   "confidence": 0.585,
+   "text": "12...♖d8 13.♖xd7! ♖xd7 14.♖d1 ♕e6",
+   "runs": [
+    {
+     "text": "12...♖d8 13.♖xd7! ♖xd7 14.♖d1 ♕e6",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 1,
+   "box": [
+    1053,
+    1841,
+    1826,
+    1881
+   ],
+   "confidence": 0.881,
+   "text": "Offering the queens does not help: the bishop on d7 falls first.",
+   "runs": [
+    {
+     "text": "Offering the queens does not help: the bishop on d7 falls first.",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 1,
+   "box": [
+    1056,
+    1976,
+    1828,
+    2015
+   ],
+   "confidence": 0.611,
+   "text": "15.♗xd7+ ♘xd7 16.♕b8+!! ♘xb8 17.♖d8# 1-0",
+   "runs": [
+    {
+     "text": "15.♗xd7+ ♘xd7 16.♕b8+!! ♘xb8 17.♖d8# 1-0",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "kind": "running_head",
+   "page": 2,
+   "box": [
+    181,
+    174,
+    200,
+    202
+   ],
+   "confidence": 1.0,
+   "text": "6",
+   "runs": [
+    {
+     "text": "6",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "page": 2,
+   "box": [
+    477,
+    359,
+    657,
+    393
+   ],
+   "confidence": 0.504,
+   "text": "Game 2\nR.Reti – S.Tartakower\nVienna 1910",
+   "runs": [
+    {
+     "text": "Game 2\nR.Reti – S.Tartakower\nVienna 1910",
+     "bold": true
+    }
+   ],
+   "level": 2
+  },
+  {
+   "kind": "paragraph",
+   "page": 2,
+   "box": [
+    183,
+    575,
+    955,
+    612
+   ],
+   "confidence": 0.56,
+   "text": "1.e4 c6 2.d4 d5 3.♘c3 dxe4 4.♘xe4 ♘f6 5.♕d3",
+   "runs": [
+    {
+     "text": "1.e4 c6 2.d4 d5 3.♘c3 dxe4 4.♘xe4 ♘f6 5.♕d3",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 2,
+   "box": [
+    178,
+    715,
+    955,
+    755
+   ],
+   "confidence": 1.0,
+   "text": "A strange move with a simple idea: to castle long as soon as possible.",
+   "runs": [
+    {
+     "text": "A strange move with a simple idea: to castle long as soon as possible.",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 2,
+   "box": [
+    180,
+    854,
+    336,
+    885
+   ],
+   "confidence": 1.0,
+   "text": "5...e5?!",
+   "runs": [
+    {
+     "text": "5...e5?!",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 2,
+   "box": [
+    179,
+    934,
+    956,
+    975
+   ],
+   "confidence": 0.806,
+   "text": "Opening the centre with the king still on e8. After 5...♘xe4 6.♕xe4 ♕d5 Black has nothing to fear, and the game is equal.",
+   "runs": [
+    {
+     "text": "Opening the centre with the king still on e8. After 5...♘xe4 6.♕xe4 ♕d5 Black has nothing to fear, and the game is equal.",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 2,
+   "box": [
+    179,
+    1179,
+    951,
+    1218
+   ],
+   "confidence": 0.696,
+   "text": "6.dxe5 ♕a5+ 7.♗d2 ♕xe5 8.0-0-0! ♘xe4??",
+   "runs": [
+    {
+     "text": "6.dxe5 ♕a5+ 7.♗d2 ♕xe5 8.0-0-0! ♘xe4??",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 2,
+   "box": [
+    179,
+    1321,
+    954,
+    1361
+   ],
+   "confidence": 0.86,
+   "text": "Black takes the knight and expects to be a piece up. 8...♗e7 was better, although White keeps the initiative with 9.♖e1.",
+   "runs": [
+    {
+     "text": "Black takes the knight and expects to be a piece up. 8...♗e7 was better, although White keeps the initiative with 9.♖e1.",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "running_head",
+   "page": 2,
+   "box": [
+    1322,
+    176,
+    1831,
+    212
+   ],
+   "confidence": 0.995,
+   "text": "Two Games and an Opening",
+   "runs": [
+    {
+     "text": "Two Games and an Opening",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "diagram",
+   "page": 2,
+   "box": [
+    1148,
+    294,
+    1731,
+    877
+   ],
+   "confidence": 0.837,
+   "fen": "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w - - 0 1",
+   "to_move": null,
+   "warnings": []
+  },
+  {
+   "kind": "paragraph",
+   "page": 2,
+   "box": [
+    1053,
+    942,
+    1259,
+    981
+   ],
+   "confidence": 0.971,
+   "text": "9.♕d8+!!",
+   "runs": [
+    {
+     "text": "9.♕d8+!!",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 2,
+   "box": [
+    1051,
+    1028,
+    1828,
+    1069
+   ],
+   "confidence": 0.983,
+   "text": "The queen draws the king to the file of the rook, and the bishop does the rest.",
+   "runs": [
+    {
+     "text": "The queen draws the king to the file of the rook, and the bishop does the rest.",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 2,
+   "box": [
+    1053,
+    1218,
+    1573,
+    1259
+   ],
+   "confidence": 0.929,
+   "text": "9...♔xd8 10.♗g5+ ♔c7",
+   "runs": [
+    {
+     "text": "9...♔xd8 10.♗g5+ ♔c7",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 2,
+   "box": [
+    1051,
+    1304,
+    1828,
+    1337
+   ],
+   "confidence": 0.651,
+   "text": "The other retreat ends in the same way: 10...♔e8 11.♖d8#.",
+   "runs": [
+    {
+     "text": "The other retreat ends in the same way: 10...♔e8 11.♖d8#.",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 2,
+   "box": [
+    1055,
+    1436,
+    1339,
+    1474
+   ],
+   "confidence": 0.752,
+   "text": "11.♗d8# 1-0",
+   "runs": [
+    {
+     "text": "11.♗d8# 1-0",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 2,
+   "box": [
+    1050,
+    1521,
+    1829,
+    1562
+   ],
+   "confidence": 0.63,
+   "text": "A double check leaves only one kind of answer, a move of the king. That is why it is so strong.",
+   "runs": [
+    {
+     "text": "A double check leaves only one kind of answer, a move of the king. That is why it is so strong.",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "running_head",
+   "page": 3,
+   "box": [
+    171,
+    178,
+    679,
+    213
+   ],
+   "confidence": 0.581,
+   "text": "Two Games and an Opening",
+   "runs": [
+    {
+     "text": "Two Games and an Opening",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "page": 3,
+   "box": [
+    391,
+    333,
+    730,
+    394
+   ],
+   "confidence": 0.689,
+   "text": "Chapter 2\nThe Italian Game",
+   "runs": [
+    {
+     "text": "Chapter 2\nThe Italian Game",
+     "bold": false
+    }
+   ],
+   "level": 1
+  },
+  {
+   "kind": "paragraph",
+   "page": 3,
+   "box": [
+    178,
+    560,
+    746,
+    600
+   ],
+   "confidence": 0.933,
+   "text": "1.e4 e5 2.♘f3 ♘c6 3.♗c4",
+   "runs": [
+    {
+     "text": "1.e4 e5 2.♘f3 ♘c6 3.♗c4",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 3,
+   "box": [
+    174,
+    645,
+    953,
+    687
+   ],
+   "confidence": 0.976,
+   "text": "The bishop looks at f7, the weakest point of a king that has not castled.",
+   "runs": [
+    {
+     "text": "The bishop looks at f7, the weakest point of a king that has not castled.",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "diagram",
+   "page": 3,
+   "box": [
+    272,
+    790,
+    859,
+    1377
+   ],
+   "confidence": 0.851,
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w - - 0 1",
+   "to_move": null,
+   "warnings": []
+  },
+  {
+   "kind": "running_head",
+   "page": 3,
+   "box": [
+    1804,
+    171,
+    1822,
+    198
+   ],
+   "confidence": 1.0,
+   "text": "7",
+   "runs": [
+    {
+     "text": "7",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 3,
+   "box": [
+    1048,
+    298,
+    1211,
+    336
+   ],
+   "confidence": 1.0,
+   "text": "3...♗c5",
+   "runs": [
+    {
+     "text": "3...♗c5",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 3,
+   "box": [
+    1047,
+    381,
+    1824,
+    423
+   ],
+   "confidence": 0.547,
+   "text": "The quiet answer. The sharp one is 3...♘f6, which invites 4.♘g5 d5 5.exd5 ♘a5 (5...♘xd5?! 6.♘xf7! ♔xf7 7.♕f3+ drags the king out) 6.♗b5+ c6 7.dxc6 bxc6, when Black has a pawn less and the easier game.",
+   "runs": [
+    {
+     "text": "The quiet answer. The sharp one is 3...♘f6, which invites 4.♘g5 d5 5.exd5 ♘a5 (5...♘xd5?! 6.♘xf7! ♔xf7 7.♕f3+ drags the king out) 6.♗b5+ c6 7.dxc6 bxc6, when Black has a pawn less and the easier game.",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 3,
+   "box": [
+    1050,
+    743,
+    1356,
+    780
+   ],
+   "confidence": 0.977,
+   "text": "4.c3 ♘f6 5.d3",
+   "runs": [
+    {
+     "text": "4.c3 ♘f6 5.d3",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 3,
+   "box": [
+    1052,
+    821,
+    1826,
+    857
+   ],
+   "confidence": 0.672,
+   "text": "Slow and solid. 5.d4 exd4 6.cxd4 ♗b4+ 7.♗d2 leads to open play.",
+   "runs": [
+    {
+     "text": "Slow and solid. 5.d4 exd4 6.cxd4 ♗b4+ 7.♗d2 leads to open play.",
+     "bold": false
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 3,
+   "box": [
+    1053,
+    961,
+    1388,
+    993
+   ],
+   "confidence": 0.838,
+   "text": "5...d6 6.0-0 0-0",
+   "runs": [
+    {
+     "text": "5...d6 6.0-0 0-0",
+     "bold": true
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "page": 3,
+   "box": [
+    1053,
+    1039,
+    1828,
+    1083
+   ],
+   "confidence": 0.593,
+   "text": "Both kings are safe, and the real game starts now. White usually goes on with the plan ♘bd2-f1-g3.",
+   "runs": [
+    {
+     "text": "Both kings are safe, and the real game starts now. White usually goes on with the plan ♘bd2-f1-g3.",
+     "bold": false
+    }
+   ]
+  }
+ ]
+}

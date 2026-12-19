@@ -1,0 +1,60 @@
+[package]
+name = "chess-pdf-pgn"
+version = "0.4.0"
+edition = "2024"
+rust-version = "1.92"
+license = "MIT"
+description = "Turns a printed chess book in PDF into PGN, keeping moves, variations, comments and diagrams apart"
+repository = "https://github.com/tuliovianna-lab/chess-pdf-pgn"
+keywords = ["chess", "pgn", "ocr", "pdf", "book"]
+categories = ["command-line-utilities", "text-processing", "multimedia::images"]
+exclude = ["demo/*.pdf", "demo/*.png", "tools/", "LEIAME.md", ".github/"]
+
+[features]
+default = ["pdf", "download"]
+# Reads the PDF. Without it, the library only turns a book that was already read into games.
+pdf = ["dep:hayro", "dep:ort", "dep:rayon"]
+# Lets `Model::download` bring the model from Hugging Face. Without it, the library has no code that uses the network
+download = ["pdf", "dep:ureq", "dep:hmac-sha256"]
+
+[dependencies]
+gigachess = { version = "=0.6.0", default-features = false }
+hmac-sha256 = { version = "1.1", optional = true }
+hayro = { version = "0.10", optional = true }
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "download-binaries", "tls-rustls", "api-24"], optional = true }
+rayon = { version = "1", optional = true }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "3.6", default-features = false, features = ["rustls"], optional = true }
+
+# The graphics card, of any brand. Other systems only have the processor
+[target.'cfg(windows)'.dependencies]
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["directml"], optional = true }
+
+[[bin]]
+name = "chess-pdf-pgn"
+path = "src/main.rs"
+required-features = ["pdf", "download"]
+
+[[example]]
+name = "convert_book"
+required-features = ["pdf", "download"]
+
+[lints.rust]
+unsafe_code = "warn"
+missing_docs = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+todo = "warn"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+[profile.dev]
+opt-level = 2

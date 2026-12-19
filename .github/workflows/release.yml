@@ -1,0 +1,84 @@
+# Builds the programs that people download. With a version tag (vX.Y.Z), it also writes a draft of the release, which
+# is only public after someone looks at it and publishes it. Started by hand, it only builds.
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build for ${{ matrix.name }}
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        include:
+          - { system: windows-latest, name: windows-x64, program: chess-pdf-pgn.exe }
+          - { system: ubuntu-latest, name: linux-x64, program: chess-pdf-pgn }
+          - { system: macos-latest, name: macos-arm64, program: chess-pdf-pgn }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The tag matches the version in Cargo.toml
+        if: github.ref_type == 'tag'
+        run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
+      - run: cargo build --locked --release
+      - name: Put together what people download
+        env:
+          NAME: chess-pdf-pgn-${{ matrix.name }}
+          PROGRAM: ${{ matrix.program }}
+          ONNX: https://raw.githubusercontent.com/microsoft/onnxruntime/v1.31.0
+        run: |
+          mkdir "$NAME"
+          cp "target/release/$PROGRAM" README.md LEIAME.md LICENSE THIRD_PARTY_NOTICES.md "$NAME"
+          curl -fsSL --retry 3 "$ONNX/LICENSE" -o "$NAME/ONNXRUNTIME_LICENSE.txt"
+          curl -fsSL --retry 3 "$ONNX/ThirdPartyNotices.txt" -o "$NAME/ONNXRUNTIME_NOTICES.txt"
+          if [ "$RUNNER_OS" = Windows ]; then
+            # the one of Windows may be too old for the graphics card
+            find "$(cygpath "$LOCALAPPDATA")/ort.pyke.io" -name DirectML.dll -exec cp {} "$NAME" \;
+            # the libraries of Visual C++, which a new Windows does not have
+            crt=$(ls -d "/c/Program Files"*"/Microsoft Visual Studio/"*/*/VC/Redist/MSVC/*/x64/Microsoft.VC14*.CRT | sort | tail -1)
+            cp "$crt"/{msvcp140,msvcp140_1,vcruntime140,vcruntime140_1}.dll "$NAME"
+            test -f "$NAME/DirectML.dll"
+            7z a "$NAME.zip" "$NAME"
+          else
+            tar czf "$NAME.tar.gz" "$NAME"
+          fi
+      - name: The program that people download converts the booklet
+        env:
+          NAME: chess-pdf-pgn-${{ matrix.name }}
+        run: |
+          "./$NAME/${{ matrix.program }}" demo/demo-book.pdf out.pgn --title "Two Games and an Opening"
+          diff --strip-trailing-cr out.pgn demo/demo-book.pgn
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.name }}
+          path: |
+            chess-pdf-pgn-*.zip
+            chess-pdf-pgn-*.tar.gz
+          if-no-files-found: error
+
+  draft:
+    name: Draft of the release
+    needs: build
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: gh run download "$GITHUB_RUN_ID" --dir files
+      - run: gh release create "$GITHUB_REF_NAME" files/*/* --draft --verify-tag --title "$GITHUB_REF_NAME" --generate-notes

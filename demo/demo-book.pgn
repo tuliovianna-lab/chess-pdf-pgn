@@ -1,0 +1,43 @@
+﻿[Event "Two Games and an Opening"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "Development"]
+[Black "Introduction"]
+[Result "*"]
+[SourceTitle "Two Games and an Opening"]
+
+{Both games in this booklet end before move twenty. In each of them one side brings out the pieces, and the other side hopes that there will be time for it later.} *
+
+[Event "Paris"]
+[Site "?"]
+[Date "1858.??.??"]
+[Round "2"]
+[White "Morphy, P."]
+[Black "Allies"]
+[Result "1-0"]
+[SourceTitle "Two Games and an Opening"]
+
+1. e4 e5 2. Nf3 d6 3. d4 Bg4 $6 {The pin looks active, but it costs a bishop or a pawn.} ({Black can simply keep the centre with} 3... exd4 4. Nxd4 Nf6 5. Nc3) 4. dxe5 Bxf3 ({Forced: after} 4... dxe5 5. Qxd8+ Kxd8 6. Nxe5 {White is a healthy pawn up.}) 5. Qxf3 dxe5 6. Bc4 Nf6 $2 ({This stops the mate on f7 and overlooks the second threat.} 6... Qe7 {was necessary.}) 7. Qb3 Qe7 8. Nc3 ({White prefers a lead in development to the pawn.} 8. Qxb7 Qb4+ 9. Qxb4 Bxb4+ {also gives a winning endgame, but a slow one.}) 8... c6 9. Bg5 b5 $2 10. Nxb5 $1 {The king is still in the centre, so every open file counts.} 10... cxb5 11. Bxb5+ Nbd7 12. O-O-O {[#] All the white pieces are playing. Black has two that have not moved at all.} 12... Rd8 13. Rxd7 $1 Rxd7 14. Rd1 Qe6 {Offering the queens does not help: the bishop on d7 falls first.} 15. Bxd7+ Nxd7 16. Qb8+ $3 Nxb8 17. Rd8# 1-0
+
+[Event "Vienna"]
+[Site "?"]
+[Date "1910.??.??"]
+[Round "3"]
+[White "Reti, R."]
+[Black "Tartakower, S."]
+[Result "1-0"]
+[SourceTitle "Two Games and an Opening"]
+
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Qd3 {A strange move with a simple idea: to castle long as soon as possible.} 5... e5 $6 {Opening the centre with the king still on e8.} ({After} 5... Nxe4 6. Qxe4 Qd5 {Black has nothing to fear, and the game is equal.}) 6. dxe5 Qa5+ 7. Bd2 Qxe5 8. O-O-O $1 Nxe4 $4 {[#]} ({Black takes the knight and expects to be a piece up.} 8... Be7 {was better, although White keeps the initiative with} 9. Re1) 9. Qd8+ $3 {The queen draws the king to the file of the rook, and the bishop does the rest.} 9... Kxd8 10. Bg5+ Kc7 ({The other retreat ends in the same way:} 10... Ke8 11. Rd8#) 11. Bd8# {A double check leaves only one kind of answer, a move of the king. That is why it is so strong.} 1-0
+
+[Event "Two Games and an Opening"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "4"]
+[White "The Italian Game"]
+[Black "Introduction"]
+[Result "*"]
+[SourceTitle "Two Games and an Opening"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 {[#] The bishop looks at f7, the weakest point of a king that has not castled.} 3... Bc5 {The quiet answer.} ({The sharp one is} 3... Nf6 {which invites} 4. Ng5 d5 5. exd5 Na5 (5... Nxd5 $6 6. Nxf7 $1 Kxf7 7. Qf3+ {drags the king out}) 6. Bb5+ c6 7. dxc6 bxc6 {when Black has a pawn less and the easier game.}) 4. c3 Nf6 5. d3 ({Slow and solid.} 5. d4 exd4 6. cxd4 Bb4+ 7. Bd2 {leads to open play.}) 5... d6 6. O-O O-O {Both kings are safe, and the real game starts now. White usually goes on with the plan Nbd2-f1-g3.} *

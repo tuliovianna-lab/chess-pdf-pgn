@@ -1,0 +1,7 @@
+# Cargo build output
+/target/
+
+# Private data: books, PGN files, reference outputs and test runs. Never committed.
+/local/
+/input/
+/output/

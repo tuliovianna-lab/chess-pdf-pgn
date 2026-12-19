@@ -15,7 +15,7 @@ Corporation, which are [made to be handed out](https://learn.microsoft.com/en-us
 programs, and `DirectML.dll` 1.15.4, copyright (c) Microsoft Corporation, under the
 [licence of DirectML](https://www.nuget.org/packages/Microsoft.AI.DirectML/1.15.4/License), which allows it to go with a program.
 
-This file is written by `tools/third_party_notices.py`. Do not edit it by hand.
+This file is written by `cargo run -p licences`. Do not edit it by hand.
 
 Libraries from [crates.io](https://crates.io), the public registry of Rust libraries:
 

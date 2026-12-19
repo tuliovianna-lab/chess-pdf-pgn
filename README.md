@@ -111,7 +111,7 @@ Two programs to start from are in `examples/`: `convert_book.rs` and `walk_games
 | `examples/` | Small programs that use the library |
 | `tests/` | Converts the booklet and compares the result |
 | `docs/architecture.md` | How a page is read, step by step, and what each file does |
-| `tools/` | Check the licences of the dependencies and write `THIRD_PARTY_NOTICES.md` |
+| `tools/` | A small program that checks the licences of the dependencies and writes `THIRD_PARTY_NOTICES.md`. Not part of the library |
 | `THIRD_PARTY_NOTICES.md` | The licences of the libraries inside the program. Goes with it whenever it is handed out |
 
 `cargo test` runs the tests, with made-up text and pages only. `cargo test -- --include-ignored` also reads the booklet from the PDF, with the model.
@@ -145,6 +145,5 @@ Whoever hands out the program must send these licences too, and `THIRD_PARTY_NOT
 Every dependency must have a permissive licence: code under GPL, LGPL or AGPL is not accepted, neither as a dependency nor as a source to translate from. The image processing is written from the algorithms, not translated from OpenCV. After changing a dependency:
 
 ```powershell
-python tools/check_licenses.py
-python tools/third_party_notices.py
+cargo run -p licences
 ```

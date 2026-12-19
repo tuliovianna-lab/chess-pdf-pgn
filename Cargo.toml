@@ -10,6 +10,9 @@ keywords = ["chess", "pgn", "ocr", "pdf", "book"]
 categories = ["command-line-utilities", "text-processing", "multimedia::images"]
 exclude = ["demo/*.pdf", "demo/*.png", "tools/", "LEIAME.md", ".github/"]
 
+[workspace]
+members = ["tools"]
+
 [features]
 default = ["pdf", "download"]
 # Reads the PDF. Without it, the library only turns a book that was already read into games.

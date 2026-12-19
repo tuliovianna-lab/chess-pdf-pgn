@@ -57,7 +57,8 @@ def notices(package: dict) -> list[Path]:
     # offered as a choice: MIT is enough
     if any("MIT" in f.name.upper() for f in files) and re.search(r"MIT OR|OR MIT", package["license"].replace("/", " OR ")):
         files = [f for f in files if not re.search(r"apache|unlicense|copying", f.name, re.I)]
-    return sorted(files)
+    # as text: Windows compares paths without looking at capitals, and the order would change with the system
+    return sorted(files, key=lambda f: f.as_posix())
 
 
 def build() -> str:

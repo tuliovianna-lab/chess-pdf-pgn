@@ -12,11 +12,11 @@ It is a program for the command line, and a library for other Rust programs.
 
 ## What to expect
 
-- **Speed.** A book of 300 pages takes about a minute with a graphics card, of any brand. Without one, 3 to 5 seconds for each page.
+- **Speed.** A book of 300 pages takes about a minute with a graphics card, of any brand, in Windows. Without one, 3 to 5 seconds for each page.
 - **Not everything is right.** Some moves stay in the text, when the book does not say which piece moves or the scan is wrong. No word is thrown away in silence: what the program could not place is in a list, page by page, to check by hand.
 - **Languages.** It was tested with books in English, with figurines. The letters K, Q, R, B and N also work for the pieces; those of other languages do not. Other languages in Latin letters may work, but were not tested. It does not read Russian.
 - **Layout.** One or two columns. The games must be told apart from the analysis, by bold type or lines of their own, as most books do.
-- **Windows only**, for now.
+- **Windows, Linux (x64) and Mac (Apple chips).** The graphics card is only used in Windows; the other two use the processor.
 
 Use it with books that you have the right to copy. The PGN has the text of the author, who keeps the rights to it.
 

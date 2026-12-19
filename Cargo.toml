@@ -52,7 +52,7 @@ dbg_macro = "warn"
 todo = "warn"
 
 [profile.release]
-lto = true
+# no `lto`: in a Mac it drops a function of the standard library that ONNX Runtime needs
 codegen-units = 1
 strip = true
 

@@ -639,7 +639,7 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-## aws-lc-sys 0.47.0 (`aws-lc/LICENSE`), aws-lc-sys 0.47.0 (`LICENSE`)
+## aws-lc-sys 0.47.0 (`LICENSE`), aws-lc-sys 0.47.0 (`aws-lc/LICENSE`)
 
 ```text
 AWS Libcrypto (AWS-LC)
@@ -1586,6 +1586,25 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## gigachess 0.6.0 (`THIRD_PARTY_NOTICES.md`)
+
+```text
+# Third-party notices
+
+GigaChess is distributed under the MIT license. The source credits
+UltraChess move-sink and pin-generation techniques (src/movegen.rs),
+SAN rendering/disambiguation (src/san.rs), and related move/board/FEN
+techniques. The upstream license and copyright notice are retained at
+[licenses/UltraChess-MIT.txt](licenses/UltraChess-MIT.txt).
+
+Upstream: https://github.com/yahorbarkouski/ultrachess
+Verified license revision: ddc2e95cbf9c401ef9e25534b00481a82fda0448.
+This is the verified license revision, not a claim that every historical
+adaptation originated at that exact revision. Source provenance research
+remains in the independent review. Dependencies retain their own licenses.
+Independent test/benchmark comparators are not production dependencies.
+```
+
 ## gigachess 0.6.0 (`licenses/UltraChess-MIT.txt`)
 
 ```text
@@ -1610,25 +1629,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-```
-
-## gigachess 0.6.0 (`THIRD_PARTY_NOTICES.md`)
-
-```text
-# Third-party notices
-
-GigaChess is distributed under the MIT license. The source credits
-UltraChess move-sink and pin-generation techniques (src/movegen.rs),
-SAN rendering/disambiguation (src/san.rs), and related move/board/FEN
-techniques. The upstream license and copyright notice are retained at
-[licenses/UltraChess-MIT.txt](licenses/UltraChess-MIT.txt).
-
-Upstream: https://github.com/yahorbarkouski/ultrachess
-Verified license revision: ddc2e95cbf9c401ef9e25534b00481a82fda0448.
-This is the verified license revision, not a claim that every historical
-adaptation originated at that exact revision. Source provenance research
-remains in the independent review. Dependencies retain their own licenses.
-Independent test/benchmark comparators are not production dependencies.
 ```
 
 ## guillotiere 0.7.0 (`LICENSE-MIT`)

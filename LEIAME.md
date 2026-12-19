@@ -12,11 +12,11 @@ Ele lê páginas escaneadas, com figurinhas (♔♕♖♗♘), sinais de avalia�
 
 ## O que esperar
 
-- **Velocidade.** Um livro de 300 páginas leva cerca de um minuto com placa de vídeo, de qualquer marca. Sem ela, de 3 a 5 segundos por página.
+- **Velocidade.** Um livro de 300 páginas leva cerca de um minuto com placa de vídeo, de qualquer marca, no Windows. Sem ela, de 3 a 5 segundos por página.
 - **Nem tudo sai certo.** Alguns lances ficam no texto, quando o livro não diz qual peça se move ou a digitalização está ruim. Nenhuma palavra é jogada fora em silêncio: o que o programa não soube encaixar vai para uma lista, página por página, para você conferir.
 - **Idiomas.** Foi testado com livros em inglês, com figurinhas. As letras inglesas das peças (K, Q, R, B, N) também servem; as portuguesas (R, D, T, B, C), ainda não. Outros idiomas de letras latinas podem funcionar, mas não foram testados. Não lê russo.
 - **Diagramação.** Uma ou duas colunas. Os lances da partida precisam se distinguir da análise, por negrito ou em linhas próprias, como na maioria dos livros.
-- **Só Windows**, por enquanto.
+- **Windows, Linux (x64) e Mac (chips da Apple).** A placa de vídeo só é usada no Windows; os outros dois usam o processador.
 
 Use com livros que você tem o direito de copiar. O PGN contém o texto do autor, que continua dono dos direitos.
 

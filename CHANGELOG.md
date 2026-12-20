@@ -2,6 +2,12 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org/). Before 1.0.0, a change that breaks other programs raises the middle number.
 
+## [0.4.2] - 2026-12-20
+
+### Changed
+
+- The same as 0.4.1, which was withdrawn from crates.io: its comments and tests had examples that were not invented.
+
 ## [0.4.1] - 2026-12-20
 
 ### Fixed

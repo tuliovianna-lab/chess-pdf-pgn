@@ -59,7 +59,7 @@ Inside `src/convert/`:
 | `highlight.rs` | How the book sets apart the played moves: bold type or a line of their own |
 | `sublines.rs` | Long variations printed in lines of their own |
 | `sections.rs` | Divides the book into games, theory and text |
-| `headers.rs` | Players, event, place and year, from the title of a game |
+| `headers.rs` | Players, ratings, event, place and year, from the title of a game |
 | `prose.rs` | Pages without games, and the text before the first move |
 | `skeleton.rs` | The moves that were played in each game |
 | `notation.rs` | Finds moves in the text: "12...♘f6!?" |

@@ -9,7 +9,7 @@ use std::{
 use regex::Regex;
 
 use super::{
-    blocks::{Block, Kind},
+    blocks::{Block, Kind, Run},
     headers::{self, GameHeader, has_year, is_year},
     highlight::{main_text, plays_move},
     notation::{RESULTS, label, moves},
@@ -181,7 +181,7 @@ pub fn divide(mut blocks: Vec<Block>, book: &str) -> Vec<Section> {
         blocks[lost].level = Some(6);
     }
     let (heads, blocks): (Vec<_>, Vec<_>) = blocks.into_iter().partition(|b| b.kind == Kind::RunningHead);
-    let blocks = promote_titles(blocks);
+    let blocks = promote_titles(join_rated_titles(join_broken_headings(blocks)));
     let mut sections = Divider::new(book, &blocks).run(blocks);
     name_chapters(&mut sections, &heads, book);
     sections.retain(|s| !s.blocks.is_empty());
@@ -239,6 +239,80 @@ fn add_chapters_from_running_heads(blocks: &mut Vec<Block>) {
         let at = blocks.iter().position(|b| b.page == title.page).expect("the page of a running head has blocks");
         blocks.insert(at, title);
     }
+}
+
+/// A heading too long for one line: its end, recorded as a paragraph, would begin the text. "position" after "Part 1 -
+/// Keeping both bishops in a closed".
+fn join_broken_headings(blocks: Vec<Block>) -> Vec<Block> {
+    let mut out: Vec<Block> = Vec::new();
+    for block in blocks {
+        let text = block.text.trim();
+        let is_end = block.kind == Kind::Paragraph
+            && block.runs.iter().all(|r| r.bold || r.text.trim().is_empty())
+            && text.starts_with(char::is_lowercase)
+            && is_short(text)
+            && !text.contains('\n')
+            && text.split(' ').all(|w| w.chars().all(char::is_alphabetic) && w.chars().count() > 1)
+            && moves(text).is_empty();
+        // a line that was full: not "Chapter 3", whose next line is the name of the chapter
+        let is_full = |heading: &Block| {
+            let line = heading.text.lines().last().unwrap_or_default();
+            line.split_whitespace().count() >= 4 && !names_chapter(first_line(&heading.text))
+        };
+        match out.last_mut() {
+            Some(heading)
+                if is_end && heading.kind == Kind::Heading && heading.page == block.page && is_full(heading) =>
+            {
+                heading.text = format!("{} {text}", heading.text.trim_end());
+                heading.runs.push(Run { text: format!(" {text}"), bold: true });
+                heading.area[3] = heading.area[3].max(block.area[3]);
+            }
+            _ => out.push(block),
+        }
+    }
+    out
+}
+
+/// A player with a rating, as the whole block or as its bold end.
+fn rated_end(block: &Block) -> Option<usize> {
+    if block.kind != Kind::Paragraph && block.kind != Kind::Heading {
+        return None;
+    }
+    let name = block.runs.iter().rposition(|r| r.bold && !r.text.trim().is_empty())?;
+    let end: String = block.runs[name..].iter().map(|r| r.text.as_str()).collect();
+    headers::rated_player(&end)?;
+    Some(name)
+}
+
+/// "Ann White (2310)", "Ben Black (2205)" and "Lisbon Open 2004" become the title of a game. The first line may have
+/// been read as the end of the paragraph before it.
+fn join_rated_titles(blocks: Vec<Block>) -> Vec<Block> {
+    let mut out: Vec<Block> = Vec::new();
+    let mut rest = VecDeque::from(blocks);
+    while let Some(mut block) = rest.pop_front() {
+        let second = rest.front().filter(|b| rated_end(b) == Some(0) && !b.text.trim().contains('\n'));
+        let event = rest.get(1).filter(|b| b.kind == Kind::Paragraph && is_short(b.text.trim()) && has_year(&b.text));
+        let (Some(name), Some(_), Some(_)) = (rated_end(&block), second, event) else {
+            out.push(block);
+            continue;
+        };
+        let mut title = block.clone();
+        if name > 0 {
+            let player = block.runs.split_off(name);
+            block.text = block.runs.iter().map(|r| r.text.as_str()).collect::<String>().trim_end().to_owned();
+            out.push(block);
+            title.runs = player;
+        }
+        let lines: Vec<Block> = rest.drain(..2).collect();
+        let first: String = title.runs.iter().map(|r| r.text.as_str()).collect();
+        title.text = [first.trim(), lines[0].text.trim(), lines[1].text.trim()].join("\n");
+        title.runs.extend(lines.iter().flat_map(|b| b.runs.iter().cloned()));
+        title.kind = Kind::Heading;
+        title.level = Some(6);
+        title.area[3] = lines[1].area[3];
+        out.push(title);
+    }
+    out
 }
 
 /// Titles recorded as paragraphs: "Game 23" and "Theory: 4 ♗c4". The lines that name a game become one block.
@@ -553,6 +627,31 @@ mod tests {
     fn names(sections: &[Section]) -> Vec<String> {
         let name = |s: &Section| s.header.as_ref().map_or(s.title.clone(), |h| h.white.clone());
         sections.iter().map(|s| format!("{} / {}", s.chapter, name(s))).collect()
+    }
+
+    #[test]
+    fn players_with_ratings_after_the_text_of_the_game_before() {
+        let blocks = vec![
+            heading("Part 1 - Keeping both bishops in a closed", 3),
+            paragraph("**position**"),
+            paragraph("Some advice first."),
+            paragraph("**Ann White **(2150)"),
+            paragraph("**Ben Black **(1830)"),
+            paragraph("Lisbon Open 2009"),
+            paragraph("**1.e4 e5 2.Nf3** and White won. **Carla Rook **(2005)"),
+            paragraph("**Dora Knight **(1760)"),
+            paragraph("Lisbon Open 2017"),
+            paragraph("**1.d4 d5**"),
+        ];
+        let sections = divide(blocks, "Book");
+        let games: Vec<&Section> = sections.iter().filter(|s| s.kind == SectionKind::Game).collect();
+        let players: Vec<[&str; 2]> =
+            games.iter().filter_map(|s| s.header.as_ref()).map(|h| [h.white.as_str(), h.black.as_str()]).collect();
+        assert_eq!(players, [["Ann White", "Ben Black"], ["Carla Rook", "Dora Knight"]]);
+        assert_eq!(games[0].blocks.last().map(|b| b.text.as_str()), Some("1.e4 e5 2.Nf3 and White won."));
+        assert_eq!(games[1].header.as_ref().map(|h| h.year.as_str()), Some("2017"));
+        let title = sections[0].blocks.first().map(|b| b.text.as_str());
+        assert_eq!(title, Some("Part 1 - Keeping both bishops in a closed position"));
     }
 
     #[test]

@@ -14,11 +14,21 @@ pub struct GameHeader {
     pub event: String,
     pub site: String,
     pub year: String,
+    /// Ratings, when the book gives them.
+    pub white_elo: String,
+    pub black_elo: String,
 }
 
 static FOUR_DIGITS: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\b\d{4}\b").expect("valid pattern"));
 /// "1988-89" and "1988/1989".
 static SEASON: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\b(\d{4})[-–/]\d{2,4}\s*$").expect("valid pattern"));
+/// "Ann White (2310)": a player and her rating, in a line of their own.
+static RATED: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^(\S.*?)\s*\((\d{3,4})\)$").expect("valid pattern"));
+/// The small words that may come inside a name, as in "Ben van der Black" and "Ana de la Blanca".
+const PARTICLES: [&str; 24] = [
+    "van", "der", "den", "de", "da", "das", "do", "dos", "du", "del", "della", "di", "la", "le", "von", "zu", "ten",
+    "ter", "y", "e", "bin", "al", "el", "dei",
+];
 static GAME_NUMBER: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)^(?:game|partida)\s+\d+").expect("valid pattern"));
 
@@ -50,8 +60,33 @@ impl GameHeader {
     }
 }
 
+/// A line with a player and a rating: "Ann White (2310)" gives "Ann White" and "2310".
+pub fn rated_player(line: &str) -> Option<(&str, &str)> {
+    let c = RATED.captures(line.trim())?;
+    let (name, rating) = (c.get(1)?.as_str(), c.get(2)?.as_str());
+    // "D-♘b1-c3 (512)" is a move and how often it was played
+    let letters = name.chars().all(|c| c.is_alphabetic() || " .-'’".contains(c));
+    (letters && is_name(name)).then_some((name, rating))
+}
+
+/// "Ann White (2310)", "Ben Black (2205)" and "Lisbon Open 2004", each in a line. The names stay as they are printed,
+/// because the surname is not always the last word.
+fn read_rated(lines: &[&str]) -> Option<GameHeader> {
+    let [white, black, event @ ..] = lines else { return None };
+    let ((white, white_elo), (black, black_elo)) = (rated_player(white)?, rated_player(black)?);
+    let mut header = GameHeader::default();
+    header.set_event(&event.join(" "));
+    (header.white, header.black) = (white.to_owned(), black.to_owned());
+    (header.white_elo, header.black_elo) = (white_elo.to_owned(), black_elo.to_owned());
+    Some(header)
+}
+
 /// Reads the lines of a title: "Game 3", "A.White-B.Black", "Lisbon 2004". `None` when it is not the title of a game.
 pub fn read<S: AsRef<str>>(lines: &[S]) -> Option<GameHeader> {
+    let trimmed: Vec<&str> = lines.iter().map(|l| l.as_ref().trim()).filter(|l| !l.is_empty()).collect();
+    if let Some(header) = read_rated(&trimmed) {
+        return Some(header);
+    }
     let mut lines = lines.iter().map(|l| l.as_ref().trim()).filter(|l| !l.is_empty()).peekable();
     let numbered = lines.next_if(|l| GAME_NUMBER.is_match(l)).is_some();
     let line = lines.next()?;
@@ -112,10 +147,23 @@ impl Players {
     }
 }
 
-/// At most five words without a year. Small words may come first, as in "van Black".
+/// At most five words without a year. Small words may come first, as in "van Black", and in the middle the ones that
+/// names have. One other is a name broken by the reading, as "Whi teman"; "Keeping both bishops in a closed" is not a
+/// name.
 fn is_name(text: &str) -> bool {
     let mut words = text.split(' ').skip_while(|w| w.starts_with(char::is_lowercase));
-    words.next().is_some_and(|w| w.starts_with(char::is_uppercase)) && text.split(' ').count() <= 5 && !has_year(text)
+    let others = text.split(' ').filter(|w| w.starts_with(char::is_lowercase) && !is_particle(w)).count();
+    let small_words_of_names = others <= 1;
+    words.next().is_some_and(|w| w.starts_with(char::is_uppercase))
+        && text.split(' ').count() <= 5
+        && !has_year(text)
+        && small_words_of_names
+}
+
+/// "van" and "J.van", but not "with".
+fn is_particle(word: &str) -> bool {
+    let word = word.rsplit('.').next().unwrap_or(word);
+    PARTICLES.contains(&word)
 }
 
 /// Cuts "White - Black" at the dash between the names, and tells whether it has spaces around. Names may have dashes of
@@ -218,6 +266,17 @@ mod tests {
     }
 
     #[test]
+    fn players_with_ratings_in_lines_of_their_own() {
+        let h = read(&["Ana de la Blanca (2210)", "Ben Black (1998)", "Lisbon Open 2017"]).expect("a game");
+        assert_eq!([h.white, h.black, h.event, h.year], ["Ana de la Blanca", "Ben Black", "Lisbon Open", "2017"]);
+        assert_eq!([h.white_elo, h.black_elo], ["2210", "1998"]);
+        assert_eq!(read(&["The rook endings (part 2)", "Ben Black (1998)", "Lisbon 2021"]), None);
+        assert_eq!(rated_player("Keeping both bishops in a closed (2021)"), None);
+        assert_eq!(rated_player("D-♘b1-c3 (512)"), None);
+        assert_eq!(rated_player("Ann O'White-Smith (2001)"), Some(("Ann O'White-Smith", "2001")));
+    }
+
+    #[test]
     fn what_looks_like_a_game_and_is_not() {
         for text in [
             "Theory: Smith-Morra Gambit",
@@ -226,6 +285,7 @@ mod tests {
             "1 e4 d5 2 exd5",
             "Introduction",
             "MORRA – GAMBIT",
+            "Part 1 - Keeping both bishops in a closed",
         ] {
             assert_eq!(read(&[text]), None, "{text}");
         }

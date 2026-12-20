@@ -109,6 +109,11 @@ fn tags(section: &Section, options: &Options) -> Vec<(String, String)> {
         ("Black", or(header.black, &with_letters(&section.title))),
         ("Result", section.result().to_owned()),
     ];
+    for (tag, elo) in [("WhiteElo", header.white_elo), ("BlackElo", header.black_elo)] {
+        if !elo.is_empty() {
+            tags.push((tag, elo));
+        }
+    }
     if !options.author.is_empty() {
         tags.push(("Annotator", options.author.clone()));
     }

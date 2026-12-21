@@ -10,6 +10,8 @@ It reads scanned pages, with figurines (♔♕♖♗♘), evaluation signs (±, 
 
 It is a program for the command line, and a library for other Rust programs.
 
+**In Windows, without the command line:** [Chess PDF to PGN](https://github.com/tuliovianna-lab/chess-pdf-pgn-desktop) is a window for it. Drop the books, or a whole folder, and press Convert.
+
 ## What to expect
 
 - **Speed.** A book of 300 pages takes about a minute with a graphics card, of any brand, in Windows. Without one, 3 to 5 seconds for each page.

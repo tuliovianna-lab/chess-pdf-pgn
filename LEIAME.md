@@ -10,6 +10,8 @@ Ele lê páginas escaneadas, com figurinhas (♔♕♖♗♘), sinais de avalia�
 
 É um programa de linha de comando (usado por texto, no terminal) e uma biblioteca (código pronto para outros programas em Rust usarem).
 
+**No Windows, sem linha de comando:** o [Chess PDF to PGN](https://github.com/tuliovianna-lab/chess-pdf-pgn-desktop/blob/main/LEIAME.md) é uma janela para ele. Solte os livros, ou uma pasta inteira, e aperte Converter.
+
 ## O que esperar
 
 - **Velocidade.** Um livro de 300 páginas leva cerca de um minuto com placa de vídeo, de qualquer marca, no Windows. Sem ela, de 3 a 5 segundos por página.

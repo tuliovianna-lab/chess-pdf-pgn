@@ -1,5 +1,9 @@
-# Builds the programs that people download. With a version tag (vX.Y.Z), it also writes a draft of the release, which
-# is only public after someone looks at it and publishes it. Started by hand, it only builds.
+# Builds the programs that people download. With a version tag (vX.Y.Z), it also publishes the library on crates.io and
+# writes a draft of the release, which is only public after someone looks at it and publishes it. Started by hand, it
+# only builds.
+#
+# crates.io Trusted Publishing: no token is kept in the repository. The settings of the crate on crates.io list this
+# repository, this file (release.yml) and the environment (crates-io).
 name: Release
 
 on:
@@ -66,6 +70,29 @@ jobs:
             chess-pdf-pgn-*.zip
             chess-pdf-pgn-*.tar.gz
           if-no-files-found: error
+
+  publish:
+    name: Publish on crates.io
+    needs: build
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: crates-io
+      url: https://crates.io/crates/chess-pdf-pgn
+    permissions:
+      contents: read
+      id-token: write # lets crates.io confirm which workflow is publishing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Get a temporary crates.io token
+        id: auth
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+      - run: cargo publish --locked
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
 
   draft:
     name: Draft of the release
